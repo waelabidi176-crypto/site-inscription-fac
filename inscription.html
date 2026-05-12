@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription — Faculté</title>
+    <link rel="stylesheet" href="inscription.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <p class="hero__badge">Portail candidats</p>
+            <h1 class="hero__title">Inscription à la faculté</h1>
+            <p class="hero__lead">Remplissez le formulaire pour enregistrer votre candidature. Les champs marqués d’une astérisque sont obligatoires.</p>
+        </header>
+
+        <div id="alert-success" class="alert alert--success" role="status" hidden>
+            Votre inscription a bien été enregistrée. Vous recevrez un accusé de réception à l’adresse indiquée.
+        </div>
+
+        <main class="card">
+            <form id="form-inscription" class="form" action="register.php" method="post" novalidate>
+                <fieldset class="form__fieldset">
+                    <legend>Identité</legend>
+                    <div class="form__row form__row--2">
+                        <label class="field">
+                            <span class="field__label">Prénom <abbr title="obligatoire">*</abbr></span>
+                            <input type="text" name="prenom" id="prenom" required autocomplete="given-name" minlength="2" maxlength="80" placeholder="Ex. Amine">
+                        </label>
+                        <label class="field">
+                            <span class="field__label">Nom <abbr title="obligatoire">*</abbr></span>
+                            <input type="text" name="nom" id="nom" required autocomplete="family-name" minlength="2" maxlength="80" placeholder="Ex. El Idrissi">
+                        </label>
+                    </div>
+                    <div class="form__row form__row--2">
+                        <label class="field">
+                            <span class="field__label">E-mail <abbr title="obligatoire">*</abbr></span>
+                            <input type="email" name="email" id="email" required autocomplete="email" maxlength="120" placeholder="vous@exemple.com">
+                        </label>
+                        <label class="field">
+                            <span class="field__label">Téléphone <abbr title="obligatoire">*</abbr></span>
+                            <input type="tel" name="telephone" id="telephone" required autocomplete="tel" inputmode="tel" pattern="[0-9+\s().-]{8,20}" placeholder="+212 6 12 34 56 78">
+                        </label>
+                    </div>
+                    <label class="field">
+                        <span class="field__label">Date de naissance <abbr title="obligatoire">*</abbr></span>
+                        <input type="date" name="date_naissance" id="date_naissance" required>
+                    </label>
+                </fieldset>
+
+                <fieldset class="form__fieldset">
+                    <legend>Parcours souhaité</legend>
+                    <div class="form__row form__row--2">
+                        <label class="field">
+                            <span class="field__label">Filière <abbr title="obligatoire">*</abbr></span>
+                            <select name="filiere" id="filiere" required>
+                                <option value="">— Choisir —</option>
+                                <option value="info">Informatique</option>
+                                <option value="math">Mathématiques</option>
+                                <option value="phys">Physique</option>
+                                <option value="chim">Chimie</option>
+                                <option value="eco">Économie</option>
+                                <option value="droit">Droit</option>
+                                <option value="med">Médecine</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span class="field__label">Niveau visé <abbr title="obligatoire">*</abbr></span>
+                            <select name="niveau" id="niveau" required>
+                                <option value="">— Choisir —</option>
+                                <option value="l1">Licence 1</option>
+                                <option value="l2">Licence 2</option>
+                                <option value="l3">Licence 3</option>
+                                <option value="m1">Master 1</option>
+                                <option value="m2">Master 2</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="field">
+                        <span class="field__label">Message (optionnel)</span>
+                        <textarea name="message" id="message" rows="4" maxlength="2000" placeholder="Motivation, questions…"></textarea>
+                    </label>
+                </fieldset>
+
+                <label class="checkbox">
+                    <input type="checkbox" name="charte" id="charte" value="1" required>
+                    <span>J’accepte le traitement de mes données aux fins de candidature et j’ai pris connaissance de la <a href="#" class="link">politique de confidentialité</a>. <abbr title="obligatoire">*</abbr></span>
+                </label>
+
+                <p id="form-errors" class="form-errors" role="alert" aria-live="polite" tabindex="-1" hidden></p>
+
+                <div class="form__actions">
+                    <button type="reset" class="btn btn--ghost">Effacer</button>
+                    <button type="submit" class="btn btn--primary" id="btn-submit">
+                        <span class="btn__text">Envoyer l’inscription</span>
+                        <span class="btn__loader" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <footer class="footer">
+            <p>Page <code>inscription.html</code> — envoi vers <code>register.php</code></p>
+        </footer>
+    </div>
+    <script src="inscription.js"></script>
+</body>
+</html>

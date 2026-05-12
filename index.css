@@ -1,0 +1,210 @@
+:root {
+    --bg-deep: #0a1628;
+    --bg-mid: #0f2744;
+    --gold: #c9a227;
+    --gold-dim: #8a7020;
+    --text: #f0f4f8;
+    --muted: #94a8bc;
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--text);
+    background: var(--bg-deep);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(30, 80, 130, 0.45), transparent 55%),
+        linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 45%, #050a12 100%);
+    line-height: 1.5;
+}
+
+.cover {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.5rem, 5vw, 3rem) 1.25rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.cover__ribbon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-dim));
+    opacity: 0.95;
+}
+
+.cover__inner {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    text-align: center;
+    padding: clamp(2rem, 6vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid rgba(201, 162, 39, 0.35);
+    border-radius: 4px;
+    background: rgba(8, 18, 32, 0.65);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        0 32px 64px rgba(0, 0, 0, 0.45);
+}
+
+.cover__republic {
+    margin: 0 0 0.15rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.cover__ministry {
+    margin: 0 0 1.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    opacity: 0.9;
+}
+
+.cover__seal {
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0 auto 1.25rem;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.12), transparent 50%);
+    box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.12);
+}
+
+.cover__seal-text {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+}
+
+.cover__faculty {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.85rem, 5vw, 2.35rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    color: var(--text);
+}
+
+.cover__motto {
+    margin: 0 0 1.75rem;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.cover__doc-title {
+    margin: 0 0 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.cover__doc-sub {
+    margin: 0 0 1.25rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.cover__rule {
+    width: 3rem;
+    height: 1px;
+    margin: 0 auto 1.25rem;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.cover__hint {
+    margin: 0 0 1.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 36ch;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cover__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 11rem;
+    min-height: 3rem;
+    padding: 0 1.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #0a1628;
+    background: linear-gradient(165deg, #e8d48a, var(--gold) 40%, var(--gold-dim));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.cover__cta:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 6px 28px rgba(201, 162, 39, 0.35);
+}
+
+.cover__cta:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.cover__cta:active {
+    transform: scale(0.98);
+}
+
+.cover__footer {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cover__footer p {
+    margin: 0;
+    font-size: 0.72rem;
+    color: var(--muted);
+    opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cover__cta {
+        transition: none;
+    }
+
+    .cover__cta:active {
+        transform: none;
+    }
+}
